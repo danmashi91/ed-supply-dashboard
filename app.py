@@ -64,6 +64,12 @@ WEEKDAY_ORDER = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturd
 SCENARIO_ORDER = ["low", "base", "high"]
 
 st.set_page_config(page_title="ED Supply Decision Support", page_icon="🩺", layout="wide")
+st.markdown(
+    "<style>[data-testid='stTable'] table{width:100%;table-layout:auto}"
+    "[data-testid='stTable'] th,[data-testid='stTable'] td{white-space:normal !important;overflow-wrap:anywhere}"
+    "[data-testid='stTable']{overflow-x:visible}</style>",
+    unsafe_allow_html=True,
+)
 
 # ---------------------------------------------------------------------------
 # Data loading (cached, read-only)
@@ -209,6 +215,15 @@ def supplier_disruptions(df: pd.DataFrame) -> int:
 # ---------------------------------------------------------------------------
 # Formatting helpers
 # ---------------------------------------------------------------------------
+def show_table(data, container=None, hide_index: bool = True, width: str | None = None) -> None:
+    """Show a table in full: every row and column visible, long text wrapped,
+    no scrolling inside the table. Plain DataFrames get readable number
+    formatting; Stylers keep the formatting they already have."""
+    from pandas.io.formats.style import Styler
+    styler = data if isinstance(data, Styler) else data.style.format(precision=2, thousands=",", na_rep="")
+    (container or st).table(styler, hide_index=hide_index)
+
+
 def fmt_pct(x: float | None) -> str:
     return "n/a" if x is None else f"{x * 100:.2f}%"
 
@@ -564,7 +579,7 @@ def page_overview() -> None:
               .format({"Inventory position": "{:,.0f}", "Days of supply": "{:.2f}",
                        "Risk score": "{:.4f}", "Recommended order qty": "{:,.0f}",
                        "Estimated order cost": "${:,.2f}"}))
-    st.dataframe(styled, hide_index=True, width="stretch")
+    show_table(styled, hide_index=True, width="stretch")
     n_hi = int((table["Risk score"] >= threshold).sum())
     st.caption(f"{as_of}: {n_hi} of {len(table)} items at or above the risk threshold "
                f"{threshold:.2f} (highlighted). Sorted by risk score (high to low), then days of supply (low to high).")
@@ -757,7 +772,7 @@ def page_trends() -> None:
             "Order spend": order_spend(g),
         })
     summary = pd.DataFrame(rows)
-    st.dataframe(
+    show_table(
         summary.style.format({
             "Total requested": "{:,.0f}",
             "Fill rate": lambda v: fmt_pct(None if pd.isna(v) else v),
@@ -802,7 +817,7 @@ def page_scenarios() -> None:
         "Estimated cost": s["estimated_cost"],
     })
     st.subheader(f"{ITEM_NAME[item]} on {as_of:%Y-%m-%d}")
-    st.dataframe(
+    show_table(
         table.style.format({"Demand multiplier": "{:.2f}", "7-day item demand": "{:,.1f}",
                             "Inventory position": "{:,.0f}", "Days of supply": "{:.2f}",
                             "Risk score": "{:.4f}", "Recommended order qty": "{:,.0f}",
@@ -946,7 +961,7 @@ def page_predictive_models() -> None:
             )
             display_cols = ["segment", "rows", "positives", "average_precision", "precision", "recall",
                             "false_positives", "false_negatives"]
-            seg_box.dataframe(item_segments[display_cols].rename(columns={
+            show_table(container=seg_box, data=item_segments[display_cols].rename(columns={
                 "segment": "Item", "rows": "Rows", "positives": "Shortages",
                 "average_precision": "Average precision", "precision": "Precision", "recall": "Recall",
                 "false_positives": "False alerts", "false_negatives": "Missed shortages",
@@ -973,7 +988,7 @@ def page_predictive_models() -> None:
             weak["Average miss"] = pd.to_numeric(weak["wape"]).map("{:.1%}".format)
             weak["Typical miss (units)"] = pd.to_numeric(weak["mae"]).round(0).astype(int)
             weak["Average bias (units)"] = pd.to_numeric(weak["bias"]).map("{:+,.0f}".format)
-            seg_box.dataframe(weak[["segment_type", "Segment", "rows", "Average miss", "Typical miss (units)", "Average bias (units)"]]
+            show_table(container=seg_box, data=weak[["segment_type", "Segment", "rows", "Average miss", "Typical miss (units)", "Average bias (units)"]]
                          .rename(columns={"segment_type": "Segment type", "rows": "Item-weeks"}),
                          hide_index=True, width="stretch")
             seg_box.caption("Bias: negative = the estimate was too low (risk of running short); positive = too high.")
@@ -1010,7 +1025,7 @@ def page_predictive_models() -> None:
                 if col in comparison:
                     comparison[col] = comparison[col].map(lambda v: f"{v:.1%}" if isinstance(v, (int, float)) else v)
             comparison["Retained"] = comparison["Retained"].map({True: "✅ Retained", False: ""})
-            comp_box.dataframe(comparison, hide_index=True, width="stretch")
+            show_table(container=comp_box, data=comparison, hide_index=True, width="stretch")
             comp_box.caption("Validation = chosen on 2024 data only. Test = 2025, reported once after the choice was fixed.")
         st.info(details.get("improvement_conclusion", ""))
 
@@ -1128,7 +1143,7 @@ def page_predictive_models() -> None:
                     extra = f" Suggested order: {nrow['Suggested order (units)']}." if nrow["rank"] == 1 else ""
                     st.markdown(f"- **{nrow['Item']}**: {nrow['Recommended action']}.{extra}")
             with st.expander("See all items", expanded=True):
-                st.dataframe(rec_df.drop(columns=["rank", "p"]), hide_index=True, width="stretch")
+                show_table(rec_df.drop(columns=["rank", "p"]), hide_index=True, width="stretch")
             st.caption(
                 f"How these are made: **Review now** = shortage probability at or above the {s_thr:.1%} screening "
                 "threshold. **Order this week** = expected use over the next 7 days is more than stock on hand plus open "
@@ -1160,7 +1175,7 @@ def page_predictive_models() -> None:
             )
         with st.expander("Predictors and why they are relevant", expanded=True):
             reasons = PREDICTOR_REASONS[key]
-            st.table(pd.DataFrame({"Predictor": list(reasons), "Why it is relevant": list(reasons.values())}))
+            show_table(pd.DataFrame({"Predictor": list(reasons), "Why it is relevant": list(reasons.values())}))
         algorithm_note = (
             "**Algorithm: calibrated logistic regression.** The outcome is yes/no and rare, so a model that "
             "outputs a probability is the natural choice. Class weighting helps it learn from the few "
@@ -1190,7 +1205,7 @@ def page_predictive_models() -> None:
                 sel["Mean validation WAPE (4 rolling folds)"] = sel["Mean validation WAPE (4 rolling folds)"].map("{:.2%}".format)
                 if "Rows where +10% patients LOWERS demand" in sel:
                     sel["Rows where +10% patients LOWERS demand"] = sel["Rows where +10% patients LOWERS demand"].map("{:.0%}".format)
-            st.dataframe(sel, hide_index=True, width="stretch")
+            show_table(sel, hide_index=True, width="stretch")
             st.caption(f"Rule: {details['selection_rule']}. Chosen: {details['algorithm']}.")
         with st.expander("Data availability and leakage checks", expanded=True):
             st.markdown(
@@ -1226,7 +1241,7 @@ def page_predictive_models() -> None:
                 ["Decision output", "Seven-day demand", "Feeds the order quantity; not an input."],
             ], columns=["Type", "Predictors", "How to interpret"])
         with st.expander("Which predictors can change?", expanded=True):
-            st.dataframe(control_table, hide_index=True, width="stretch")
+            show_table(control_table, hide_index=True, width="stretch")
         ratio_lo, ratio_hi = details.get("forecast_ratio_limits", list(MF.FORECAST_RATIO_LIMITS))
         with st.expander("How input checks work", expanded=True):
             st.markdown(
@@ -1361,7 +1376,7 @@ def page_predictive_models() -> None:
                 "": "▶ Flagged for review?", "Baseline": "Yes" if baseline_prediction >= threshold else "No",
                 "Scenario": "Yes" if updated_prediction >= threshold else "No", "Difference": "",
             })
-        st.dataframe(pd.DataFrame(comparison_rows), hide_index=True, width="stretch")
+        show_table(pd.DataFrame(comparison_rows), hide_index=True, width="stretch")
         if len(comparison_rows) <= (2 if probability else 1):
             st.caption("No inputs were changed, so the scenario repeats the baseline.")
 
@@ -1476,7 +1491,7 @@ def page_system_flow() -> None:
             ["6. Outputs", "models/ and data/modeling/", "Stores model, metadata, importance, errors and evaluation predictions"],
             ["7. Present", "app.py", "Reads validated outputs and presents KPIs, scenarios and recommendations"],
         ], columns=["Stage", "File or component", "What passes to the next stage"])
-        st.dataframe(lineage, hide_index=True, width="stretch")
+        show_table(lineage, hide_index=True, width="stretch")
 
     with tab_calls:
         st.markdown(
@@ -1495,7 +1510,7 @@ def page_system_flow() -> None:
             ["app.py", "load_all() / load_models()", "Saved CSV, metadata and model files", "Read-only dashboard state"],
             ["st.navigation(...).run()", "Selected page function", "Filtered dashboard state", "Decision-support display"],
         ], columns=["Caller", "Called component", "Information received", "Information returned"])
-        st.dataframe(calls, hide_index=True, width="stretch")
+        show_table(calls, hide_index=True, width="stretch")
         st.code(
             "generate_and_validate.main()\n"
             "  -> generate synthetic sources\n"
@@ -1524,7 +1539,7 @@ def page_system_flow() -> None:
             ["Application safety", "Read-only files, constrained inputs and invalid-scenario blocking", "The app cannot silently overwrite data or run implausible scenarios"],
             ["Decision boundary", "Recommendations require managerial review", "Predictions do not become automatic purchase orders"],
         ], columns=["Control", "Implementation", "Why it matters"])
-        st.dataframe(controls, hide_index=True, width="stretch")
+        show_table(controls, hide_index=True, width="stretch")
         st.warning(
             "The lineage is reproducible and internally validated, but it still represents a synthetic "
             "single-ED prototype. The system demonstrates a credible decision process; it does not claim "
@@ -1579,7 +1594,7 @@ constructed and illustrative.
 """
         )
         st.subheader("Item assumptions")
-        st.dataframe(ITEMS.rename(columns=readable), hide_index=True, width="stretch")
+        show_table(ITEMS.rename(columns=readable), hide_index=True, width="stretch")
 
     with tab_assumptions:
         st.markdown(
@@ -1609,7 +1624,7 @@ traceability and scenario behaviour—not interpret the simulated totals as thei
         v[0].metric("PASS", f"{n_pass} of {n_total}")
         v[1].metric("FAIL", f"{n_fail}")
         v[2].metric("Checks", f"{n_total}")
-        st.dataframe(VALIDATION.rename(columns=readable), hide_index=True, width="stretch")
+        show_table(VALIDATION.rename(columns=readable), hide_index=True, width="stretch")
         st.markdown(
             "The predictive extension uses **2024 for development and model selection** and a chronological "
             "**2025 holdout for final evaluation**. Lagged predictors use prior information only. See "

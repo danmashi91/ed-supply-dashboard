@@ -144,7 +144,7 @@ rec("TEST-25", "Incomplete date range: warning shown and dashboard withheld", "w
 close(at)
 at = open_page("scenarios"); at.sidebar.multiselect[1].set_value([]); at.run()
 msgs = [i.value for i in at.info]
-rec("TEST-25", "Scenario Comparison with no items: explanatory message, no table", "message", msgs[:1], bool(msgs) and len(at.dataframe) == 0)
+rec("TEST-25", "Scenario Comparison with no items: explanatory message, no table", "message", msgs[:1], bool(msgs) and len(at.table) == 0)
 close(at)
 at = open_page("predictive"); at.sidebar.date_input[0].set_value((dt.date(2025, 12, 25), dt.date(2025, 12, 31))); at.run()
 msgs = [i.value for i in at.info]
@@ -159,7 +159,7 @@ for cid, d, it in [("N", dt.date(2025, 7, 15), "GAUZE"), ("B-first", dt.date(202
     at.sidebar.date_input[0].set_value((dt.date(2024, 1, 1), dt.date(2025, 12, 31)))
     at.run()
     at.date_input[0].set_value(d); at.selectbox[0].set_value(it); at.run()
-    t = at.dataframe[0].value
+    t = at.table[0].value
     s = scen[(scen.date == pd.Timestamp(d)) & (scen.item_id == it)].set_index("scenario").loc[["low", "base", "high"]]
     ok_vals = (list(t["Scenario"]) == ["low", "base", "high"]
                and np.allclose(t["7-day item demand"].astype(float), s.forecast_item_demand_7d, atol=0.051)
@@ -179,7 +179,7 @@ for cid, d in [("N", dt.date(2025, 6, 10)), ("B-first model date", dt.date(2025,
     at = open_page("predictive")
     at.sidebar.date_input[0].set_value((dt.date(2025, 1, 1), dt.date(2025, 12, 31))); at.run()
     at.selectbox(key="rec_date").set_value(d); at.run()
-    shown = [x.value for x in at.dataframe if "Suggested order (units)" in x.value.columns][0]
+    shown = [x.value for x in at.table if "Suggested order (units)" in x.value.columns][0]
     rows = mdata[mdata.date == pd.Timestamp(d)]
     exp = []
     for _, r in rows.iterrows():
@@ -217,7 +217,7 @@ def whatif_run(model: str, item: str, d: dt.date, edits: dict, label_key: str, s
 
 
 def parse_cmp(at):
-    df = [x.value for x in at.dataframe if "Baseline" in x.value.columns and "Scenario" in x.value.columns]
+    df = [x.value for x in at.table if "Baseline" in x.value.columns and "Scenario" in x.value.columns]
     return df[-1] if df else None
 
 
