@@ -922,7 +922,7 @@ def page_predictive_models() -> None:
             cols = st.columns(2)
             cols[0].metric("Average miss (% of weekly demand)", f"{met['wape']:.1%}", help="WAPE: total absolute error ÷ total actual demand.")
             cols[1].metric("Typical miss per item-week", f"{met['mae_units']:,.0f} units", help="MAE (mean absolute error).")
-            with st.expander("More accuracy measures"):
+            with st.expander("More accuracy measures", expanded=True):
                 more = st.columns(2)
                 more[0].metric("Large-miss measure", f"{met['rmse_units']:,.0f} units", help="RMSE: weights large misses more heavily.")
                 more[1].metric("R²", f"{met['r2']:.3f}", help="High mainly because items differ greatly in scale.")
@@ -938,7 +938,7 @@ def page_predictive_models() -> None:
         )
 
         st.markdown("**Where performance is weaker**")
-        seg_box = st.expander("Full error table by item and condition", expanded=False)
+        seg_box = st.expander("Full error table by item and condition", expanded=True)
         segments = error_analysis[error_analysis["kpi"] == ("Seven-day shortage" if probability else "Seven-day demand")].copy()
         if probability:
             item_segments = segments[segments["segment_type"] == "item"].sort_values(
@@ -993,7 +993,7 @@ def page_predictive_models() -> None:
         st.divider()
         st.subheader("Evaluation details")
         st.caption("Expand a section for the full tables. The key results are summarized above.")
-        comp_box = st.expander("Baseline, original and revised comparison", expanded=False)
+        comp_box = st.expander("Baseline, original and revised comparison", expanded=True)
         comparison = pd.DataFrame(details.get("original_vs_revised", []))
         if not comparison.empty:
             comparison = comparison.rename(columns={
@@ -1127,7 +1127,7 @@ def page_predictive_models() -> None:
                 for _, nrow in needs.iterrows():
                     extra = f" Suggested order: {nrow['Suggested order (units)']}." if nrow["rank"] == 1 else ""
                     st.markdown(f"- **{nrow['Item']}**: {nrow['Recommended action']}.{extra}")
-            with st.expander("See all items", expanded=False):
+            with st.expander("See all items", expanded=True):
                 st.dataframe(rec_df.drop(columns=["rank", "p"]), hide_index=True, width="stretch")
             st.caption(
                 f"How these are made: **Review now** = shortage probability at or above the {s_thr:.1%} screening "
@@ -1158,7 +1158,7 @@ def page_predictive_models() -> None:
                 "Under-estimating it leads to shortages and costly emergency purchases; over-estimating it ties "
                 "up money and shelf space and risks expiry. It feeds order quantity and timing decisions."
             )
-        with st.expander("Predictors and why they are relevant", expanded=False):
+        with st.expander("Predictors and why they are relevant", expanded=True):
             reasons = PREDICTOR_REASONS[key]
             st.table(pd.DataFrame({"Predictor": list(reasons), "Why it is relevant": list(reasons.values())}))
         algorithm_note = (
@@ -1178,7 +1178,7 @@ def page_predictive_models() -> None:
              "captures these without a fixed formula, and Huber loss limits the pull of unusual surge days.")
         )
         st.markdown(algorithm_note)
-        with st.expander("How the model was chosen (candidates compared on 2024 data only)"):
+        with st.expander("How the model was chosen (candidates compared on 2024 data only)", expanded=True):
             sel = pd.DataFrame(details["selection"])
             if probability:
                 sel = sel.rename(columns={"candidate": "Candidate", "validation_roc_auc": "Validation ROC-AUC",
@@ -1192,7 +1192,7 @@ def page_predictive_models() -> None:
                     sel["Rows where +10% patients LOWERS demand"] = sel["Rows where +10% patients LOWERS demand"].map("{:.0%}".format)
             st.dataframe(sel, hide_index=True, width="stretch")
             st.caption(f"Rule: {details['selection_rule']}. Chosen: {details['algorithm']}.")
-        with st.expander("Data availability and leakage checks"):
+        with st.expander("Data availability and leakage checks", expanded=True):
             st.markdown(
                 "The prediction is made **after the daily inventory close on day t**. The outcome covers days "
                 "t+1 through t+7. Therefore, only information known by the end of day t is permitted."
@@ -1225,10 +1225,10 @@ def page_predictive_models() -> None:
                 ["Fixed / observed (consistency check only)", "One-day arrival forecast; current arrivals", "Shown to check that the seven-day scenario is believable."],
                 ["Decision output", "Seven-day demand", "Feeds the order quantity; not an input."],
             ], columns=["Type", "Predictors", "How to interpret"])
-        with st.expander("Which predictors can change?"):
+        with st.expander("Which predictors can change?", expanded=True):
             st.dataframe(control_table, hide_index=True, width="stretch")
         ratio_lo, ratio_hi = details.get("forecast_ratio_limits", list(MF.FORECAST_RATIO_LIMITS))
-        with st.expander("How input checks work"):
+        with st.expander("How input checks work", expanded=True):
             st.markdown(
                 "- **Plausible ranges:** each editable number is limited to values seen in the 2024 development data. "
                 "Closing stock uses **this item's own** range (for example, specimen cups never exceeded 700 units).\n"
