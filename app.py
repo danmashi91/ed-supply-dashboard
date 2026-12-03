@@ -220,7 +220,15 @@ def show_table(data, container=None, hide_index: bool = True, width: str | None 
     no scrolling inside the table. Plain DataFrames get readable number
     formatting; Stylers keep the formatting they already have."""
     from pandas.io.formats.style import Styler
-    styler = data if isinstance(data, Styler) else data.style.format(precision=2, thousands=",", na_rep="")
+    if isinstance(data, Styler):
+        styler = data
+    else:
+        styler = data.style.format(precision=2, thousands=",", na_rep="")
+        # Counts stored as floats (e.g. 8.0) show as whole numbers.
+        whole = [c for c in data.columns
+                 if pd.api.types.is_float_dtype(data[c]) and data[c].dropna().apply(float.is_integer).all()]
+        if whole:
+            styler = styler.format("{:,.0f}", subset=whole, na_rep="")
     (container or st).table(styler, hide_index=hide_index)
 
 
