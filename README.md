@@ -1,6 +1,7 @@
 ## Final MRP deliverables (Week 15, current submission)
 
 - **Final report:** [final_report/AA5960_Final_MRP_Report.docx](final_report/AA5960_Final_MRP_Report.docx)
+- **Project charter (Week 6 planning blueprint):** [docs/MRP_Week_6_Decision_Support_Tool_Blueprint.pdf](docs/MRP_Week_6_Decision_Support_Tool_Blueprint.pdf) ([Word version](docs/MRP_Week_6_Decision_Support_Tool_Blueprint.docx)): decision-maker, the four decisions, use cases, daily workflow, wireframes, MVP scope and exclusions, and the evaluation plan. It is the Week 6 plan, so parts differ from the delivered tool: all data, including arrivals, are synthetic; wireframes 3-4 (order options with approve/override and an action log) became the Scenario Comparison page and the Recommended actions tab, with no approval or logging (out of scope per [docs/app_specification.md](docs/app_specification.md)); and the two predictive models were added in Weeks 10-11.
 - **Report figures and added results:** `python final_report/make_report_figures.py` recomputes the report's episode-level, baseline, calibration and robustness figures from committed outputs and redraws Figures 1-6 (`final_report/figures/`, numbers in `final_report/report_numbers.json`)
 - **Data documentation:** [data/README.md](data/README.md) (sources, file structure, variables, transformations, access and sensitive-information handling); field definitions in [docs/data_dictionary.csv](docs/data_dictionary.csv)
 - **Live application:** https://ed-supply-dashboard.streamlit.app/
