@@ -2,6 +2,7 @@
 
 - **Final report:** [final_report/AA5960_Final_MRP_Report.docx](final_report/AA5960_Final_MRP_Report.docx)
 - **Report figures and added results:** `python final_report/make_report_figures.py` recomputes the report's episode-level, baseline, calibration and robustness figures from committed outputs and redraws Figures 1-6 (`final_report/figures/`, numbers in `final_report/report_numbers.json`)
+- **Data documentation:** [data/README.md](data/README.md) (sources, file structure, variables, transformations, access and sensitive-information handling); field definitions in [docs/data_dictionary.csv](docs/data_dictionary.csv)
 - **Live application:** https://ed-supply-dashboard.streamlit.app/
 - **Reproduce everything:** see "Reproduce and run" below and [validation/README.md](validation/README.md); the automated app checks (139, 0 failures) were rerun on the final commit on December 6, 2026
 
@@ -16,7 +17,6 @@
 - **Updated group contributions:** [docs/group_contributions.md](docs/group_contributions.md)
 - **Submission checklist:** [docs/week12_submission_checklist.md](docs/week12_submission_checklist.md)
 - **Seven-minute demonstration video:** https://drive.google.com/file/d/1yGPDQW_EBXkLtcYh9qO1kZkzJIb3Pyf7/view?usp=sharing
-- **Twelve-minute validation-matrix walkthrough:** *link to be added after recording*
 - **Previous submission preserved:** tag [`week10-submission`](https://github.com/danmashi91/ed-supply-dashboard/releases/tag/week10-submission) and branch `week10-submission-snapshot`
 
 - **Decision-support requirements:** [docs/decision_support_requirements.md](docs/decision_support_requirements.md)
@@ -70,6 +70,8 @@ python code/generate_and_validate.py
 
 The app reads the generated CSV and model files without modifying them. The committed model artifacts let the deployed app start without training during launch.
 
+Expected variability: generation and training are deterministic. A clean rerun on December 6, 2026 (Python 3.13, scikit-learn 1.7.2) reproduced every CSV file and `models/model_metadata.json` exactly; the binary `.joblib` files can differ at the byte level without changing any reported metric. Automated-test run time varies by machine.
+
 ## Pages
 
 1. **Overview** — eight descriptive KPIs, arrival patterns, and a daily supply-risk queue.
@@ -107,12 +109,16 @@ requirements.txt
 code/generate_and_validate.py
 code/train_predictive_models.py
 code/model_features.py
+data/README.md            data documentation
 data/raw/
 data/intermediate/
 data/final/
 data/modeling/
 models/
 docs/
+validation/              validation matrix, memo, automated tests
+evidence/                test outputs, robustness runs, screenshots
+final_report/            final report, figure script, figures
 ```
 
 ## Limitations
