@@ -1,0 +1,590 @@
+{
+ "arrivals_total": 141638,
+ "arrivals_mean": 193.8,
+ "dow_mean": {
+  "Friday": 199.2,
+  "Monday": 201.9,
+  "Saturday": 181.1,
+  "Sunday": 178.0,
+  "Thursday": 197.9,
+  "Tuesday": 200.8,
+  "Wednesday": 197.3
+ },
+ "dow_share_pct": {
+  "Friday": 14.63,
+  "Monday": 14.96,
+  "Saturday": 13.3,
+  "Sunday": 13.07,
+  "Thursday": 14.53,
+  "Tuesday": 14.89,
+  "Wednesday": 14.63
+ },
+ "surge_days": 50,
+ "surge_days_by_year": {
+  "2024": 38,
+  "2025": 12
+ },
+ "surge_share_by_year_pct": {
+  "2024": 10.4,
+  "2025": 3.3
+ },
+ "surge_dates_2025": [
+  "2025-01-07",
+  "2025-01-08",
+  "2025-01-09",
+  "2025-01-10",
+  "2025-01-11",
+  "2025-01-12",
+  "2025-01-13",
+  "2025-01-14",
+  "2025-01-15",
+  "2025-01-16",
+  "2025-02-21",
+  "2025-09-25"
+ ],
+ "fill_rate_proxy_pct": 99.88,
+ "arrival_1d_forecast_wape_pct": 9.35,
+ "backorder_item_days": 19,
+ "backorder_item_days_by_year": {
+  "2024": 13,
+  "2025": 6
+ },
+ "episodes_by_year": {
+  "2024": 11,
+  "2025": 3
+ },
+ "episodes_2025": [
+  {
+   "item": "GAUZE",
+   "start": "2025-01-16",
+   "end": "2025-01-17"
+  },
+  {
+   "item": "SPECCUP",
+   "start": "2025-01-11",
+   "end": "2025-01-12"
+  },
+  {
+   "item": "UNDERPAD",
+   "start": "2025-08-12",
+   "end": "2025-08-13"
+  }
+ ],
+ "monthly_daily_mean_range": [
+  178.5,
+  211.8
+ ],
+ "arrival_7d_forecast_wape_2025_pct": 3.12,
+ "formula_test": {
+  "wape": 0.0379,
+  "benchmark_wape": 0.0379,
+  "mae_units": 57.769,
+  "rmse_units": 100.573,
+  "r2": 0.9944
+ },
+ "persistence_test_wape_pct": 4.54,
+ "persistence_test_mae": 69.2,
+ "demand_by_surge": {
+  "0": {
+   "formula_wape_pct": 3.51,
+   "persist_wape_pct": 4.33,
+   "formula_bias": 5.6,
+   "persist_bias": -1.5,
+   "rows": 2768
+  },
+  "1": {
+   "formula_wape_pct": 11.12,
+   "persist_wape_pct": 10.27,
+   "formula_bias": -167.4,
+   "persist_bias": -17.5,
+   "rows": 96
+  }
+ },
+ "within_item_r2": {
+  "BLOODTUBE": {
+   "formula": 0.186,
+   "persistence": -0.267
+  },
+  "GAUZE": {
+   "formula": 0.145,
+   "persistence": -0.147
+  },
+  "GLOVEM": {
+   "formula": 0.214,
+   "persistence": -0.036
+  },
+  "IVKIT": {
+   "formula": 0.197,
+   "persistence": -0.364
+  },
+  "MASK": {
+   "formula": 0.286,
+   "persistence": -0.229
+  },
+  "SALFLUSH": {
+   "formula": 0.342,
+   "persistence": -0.019
+  },
+  "SPECCUP": {
+   "formula": 0.154,
+   "persistence": -0.267
+  },
+  "UNDERPAD": {
+   "formula": 0.117,
+   "persistence": -0.181
+  }
+ },
+ "within_item_r2_formula_range": [
+  0.117,
+  0.342
+ ],
+ "within_item_r2_persist_range": [
+  -0.364,
+  -0.019
+ ],
+ "demand_selection": [
+  {
+   "candidate": "Simple formula: 7-day arrival forecast \u00d7 units per arrival (no fitting)",
+   "fold_wape": [
+    0.0415,
+    0.0819,
+    0.0507,
+    0.0676
+   ],
+   "mean_validation_wape": 0.0604,
+   "direction_violation_share": 0.0
+  },
+  {
+   "candidate": "Gradient boosting without item code",
+   "fold_wape": [
+    0.0446,
+    0.104,
+    0.047,
+    0.0681
+   ],
+   "mean_validation_wape": 0.0659,
+   "direction_violation_share": 0.7139
+  },
+  {
+   "candidate": "Gradient boosting with item code (first Week 10 version)",
+   "fold_wape": [
+    0.0448,
+    0.1043,
+    0.0475,
+    0.0679
+   ],
+   "mean_validation_wape": 0.0661,
+   "direction_violation_share": 0.7341
+  },
+  {
+   "candidate": "Gradient boosting with arrival-driven expected demand",
+   "fold_wape": [
+    0.0459,
+    0.1061,
+    0.0463,
+    0.0654
+   ],
+   "mean_validation_wape": 0.066,
+   "direction_violation_share": 0.4699
+  },
+  {
+   "candidate": "Monotone-constrained gradient boosting (Week 11 improvement)",
+   "fold_wape": [
+    0.0612,
+    0.0845,
+    0.0504,
+    0.072
+   ],
+   "mean_validation_wape": 0.067,
+   "direction_violation_share": 0.0
+  },
+  {
+   "candidate": "Linear regression on expected and recent demand",
+   "fold_wape": [
+    0.062,
+    0.0952,
+    0.05,
+    0.0703
+   ],
+   "mean_validation_wape": 0.0694,
+   "direction_violation_share": 0.0
+  }
+ ],
+ "demand_original_vs_revised": [
+  {
+   "version": "Simple baseline",
+   "model": "Simple formula: 7-day arrival forecast \u00d7 units per arrival (no fitting)",
+   "validation_wape": 0.0604,
+   "direction_violation_share": 0.0,
+   "test_wape": 0.0379,
+   "test_mae_units": 57.769,
+   "retained": true
+  },
+  {
+   "version": "Original Week 10",
+   "model": "Gradient boosting with item code (first Week 10 version)",
+   "validation_wape": 0.0661,
+   "direction_violation_share": 0.7341,
+   "test_wape": 0.0385,
+   "test_mae_units": 58.671,
+   "retained": false
+  },
+  {
+   "version": "Week 10 revision",
+   "model": "Gradient boosting without item code",
+   "validation_wape": 0.0659,
+   "direction_violation_share": 0.7139,
+   "test_wape": 0.0384,
+   "test_mae_units": 58.568,
+   "retained": false
+  },
+  {
+   "version": "Week 11 improvement attempt",
+   "model": "Monotone-constrained gradient boosting (Week 11 improvement)",
+   "validation_wape": 0.067,
+   "direction_violation_share": 0.0,
+   "test_wape": 0.0465,
+   "test_mae_units": 70.89,
+   "retained": false
+  }
+ ],
+ "shortage_test": {
+  "positive_cases": 24,
+  "test_rows": 2864,
+  "observed_rate": 0.0084,
+  "mean_predicted_probability": 0.0228,
+  "roc_auc": 0.9193,
+  "average_precision": 0.2518,
+  "brier_score": 0.0075,
+  "brier_score_base_rate": 0.0087,
+  "screening_threshold": 0.0561,
+  "alerts": 145,
+  "alert_share": 0.0506,
+  "precision": 0.0966,
+  "recall": 0.5833,
+  "f1": 0.1657
+ },
+ "shortage_pos_2024_rows": 79,
+ "shortage_prev_2024_pct": 2.7,
+ "shortage_pos_val_rows": 28,
+ "shortage_prev_val_pct": 3.8,
+ "tp": 14,
+ "fp": 131,
+ "fp_per_week": 2.6,
+ "tp_already_in_backorder": 3,
+ "episode_alerts": [
+  {
+   "item": "GAUZE",
+   "start": "2025-01-16",
+   "end": "2025-01-17",
+   "alerts_before_onset": 5,
+   "first_alert_days_before": 7,
+   "supplier_lead_time_days": 2
+  },
+  {
+   "item": "SPECCUP",
+   "start": "2025-01-11",
+   "end": "2025-01-12",
+   "alerts_before_onset": 4,
+   "first_alert_days_before": 4,
+   "supplier_lead_time_days": 4
+  },
+  {
+   "item": "UNDERPAD",
+   "start": "2025-08-12",
+   "end": "2025-08-13",
+   "alerts_before_onset": 2,
+   "first_alert_days_before": 4,
+   "supplier_lead_time_days": 4
+  }
+ ],
+ "calibration": {
+  "mean_pred_pct": 2.28,
+  "observed_pct": 0.84,
+  "flagged_mean_pred_pct": 12.5,
+  "flagged_observed_pct": 9.7,
+  "unflagged_mean_pred_pct": 1.73,
+  "unflagged_observed_pct": 0.37
+ },
+ "shortage_original_vs_revised": [
+  {
+   "version": "Constant-rate baseline",
+   "model": "2024 shortage prevalence for every row",
+   "validation_average_precision": 0.038,
+   "test_roc_auc": 0.5,
+   "test_average_precision": 0.0084,
+   "test_brier_score": 0.0087,
+   "test_precision": 0.0,
+   "test_recall": 0.0,
+   "retained": false
+  },
+  {
+   "version": "Original Week 10",
+   "model": "Logistic regression on original predictors",
+   "validation_average_precision": 0.1198,
+   "test_roc_auc": 0.9201,
+   "test_average_precision": 0.1233,
+   "test_brier_score": 0.0082,
+   "test_precision": 0.0938,
+   "test_recall": 0.625,
+   "retained": false
+  },
+  {
+   "version": "Revised",
+   "model": "Logistic regression on coverage and trend predictors with date-safe calibration",
+   "validation_average_precision": 0.2533,
+   "test_roc_auc": 0.9193,
+   "test_average_precision": 0.2518,
+   "test_brier_score": 0.0075,
+   "test_precision": 0.0966,
+   "test_recall": 0.5833,
+   "retained": true
+  }
+ ],
+ "baseline_comparison": [
+  {
+   "kpi": "7-day demand",
+   "method": "Persistence baseline (previous 7 days' demand)",
+   "metric": "WAPE all test days",
+   "value": 0.0454
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Persistence baseline (previous 7 days' demand)",
+   "metric": "WAPE surge days",
+   "value": 0.1027
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Persistence baseline (previous 7 days' demand)",
+   "metric": "MAE units",
+   "value": 69.24
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Persistence baseline (previous 7 days' demand)",
+   "metric": "mean signed error on surge days (negative = under-prediction), units",
+   "value": -17.5
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Retained arrival formula",
+   "metric": "WAPE all test days",
+   "value": 0.0379
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Retained arrival formula",
+   "metric": "WAPE surge days",
+   "value": 0.1112
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Retained arrival formula",
+   "metric": "MAE units",
+   "value": 57.77
+  },
+  {
+   "kpi": "7-day demand",
+   "method": "Retained arrival formula",
+   "metric": "mean signed error on surge days (negative = under-prediction), units",
+   "value": -167.4
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Constant rate (2024 prevalence)",
+   "metric": "ROC-AUC",
+   "value": 0.5
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Constant rate (2024 prevalence)",
+   "metric": "average precision",
+   "value": 0.0084
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Constant rate (2024 prevalence)",
+   "metric": "recall when flagging the top 5.06% of item-days",
+   "value": 0.0
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Constant rate (2024 prevalence)",
+   "metric": "precision when flagging the top 5.06% of item-days",
+   "value": 0.0
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by fewest days of supply",
+   "metric": "ROC-AUC",
+   "value": 0.5683
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by fewest days of supply",
+   "metric": "average precision",
+   "value": 0.0247
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by fewest days of supply",
+   "metric": "recall when flagging the top 5.06% of item-days",
+   "value": 0.125
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by fewest days of supply",
+   "metric": "precision when flagging the top 5.06% of item-days",
+   "value": 0.0207
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by descriptive stockout_risk_proxy",
+   "metric": "ROC-AUC",
+   "value": 0.5589
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by descriptive stockout_risk_proxy",
+   "metric": "average precision",
+   "value": 0.0167
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by descriptive stockout_risk_proxy",
+   "metric": "recall when flagging the top 5.06% of item-days",
+   "value": 0.0833
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rank by descriptive stockout_risk_proxy",
+   "metric": "precision when flagging the top 5.06% of item-days",
+   "value": 0.0138
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Retained shortage model (calibrated logistic regression)",
+   "metric": "ROC-AUC",
+   "value": 0.9193
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Retained shortage model (calibrated logistic regression)",
+   "metric": "average precision",
+   "value": 0.2518
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Retained shortage model (calibrated logistic regression)",
+   "metric": "recall when flagging the top 5.06% of item-days",
+   "value": 0.5833
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Retained shortage model (calibrated logistic regression)",
+   "metric": "precision when flagging the top 5.06% of item-days",
+   "value": 0.0966
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rule: days of supply < lead time",
+   "metric": "share of item-days flagged",
+   "value": 0.0
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rule: days of supply < lead time",
+   "metric": "recall",
+   "value": 0.0
+  },
+  {
+   "kpi": "7-day shortage",
+   "method": "Rule: days of supply < lead time",
+   "metric": "precision",
+   "value": 0.0
+  }
+ ],
+ "sensitivity": [
+  {
+   "variant": "V0_baseline",
+   "description": "Committed assumptions (reproduction)",
+   "demand_test_wape": 0.0379,
+   "naive_persistence_wape": 0.0454,
+   "demand_direction_violation": 0.0,
+   "shortage_positive_test_rows": 24,
+   "shortage_observed_rate": 0.0084,
+   "shortage_roc_auc": 0.9193,
+   "shortage_avg_precision": 0.2518,
+   "constant_baseline_ap": 0.0084,
+   "shortage_precision": 0.0966,
+   "shortage_recall": 0.5833,
+   "shortage_alert_share": 0.0506,
+   "shortage_threshold": 0.0561
+  },
+  {
+   "variant": "V1_new_seed",
+   "description": "Different random seed (20261010)",
+   "demand_test_wape": 0.0569,
+   "naive_persistence_wape": 0.0686,
+   "demand_direction_violation": 0.0,
+   "shortage_positive_test_rows": 37,
+   "shortage_observed_rate": 0.0129,
+   "shortage_roc_auc": 0.6648,
+   "shortage_avg_precision": 0.0514,
+   "constant_baseline_ap": 0.0129,
+   "shortage_precision": 0.0741,
+   "shortage_recall": 0.1081,
+   "shortage_alert_share": 0.0189,
+   "shortage_threshold": 0.1835
+  },
+  {
+   "variant": "V2_supplier_disruptions_x2",
+   "description": "Supplier delay and short-ship probabilities doubled (P_DELAY 0.16, P_SHORT 0.10)",
+   "demand_test_wape": 0.0379,
+   "naive_persistence_wape": 0.0454,
+   "demand_direction_violation": 0.0,
+   "shortage_positive_test_rows": 113,
+   "shortage_observed_rate": 0.0395,
+   "shortage_roc_auc": 0.797,
+   "shortage_avg_precision": 0.1564,
+   "constant_baseline_ap": 0.0395,
+   "shortage_precision": 0.2857,
+   "shortage_recall": 0.0177,
+   "shortage_alert_share": 0.0024,
+   "shortage_threshold": 0.2678
+  },
+  {
+   "variant": "V3_stronger_surges",
+   "description": "10 surge episodes (was 6) with lift 1.30-1.60 (was 1.18-1.38)",
+   "demand_test_wape": 0.0472,
+   "naive_persistence_wape": 0.0582,
+   "demand_direction_violation": 0.0,
+   "shortage_positive_test_rows": 22,
+   "shortage_observed_rate": 0.0077,
+   "shortage_roc_auc": 0.7728,
+   "shortage_avg_precision": 0.1313,
+   "constant_baseline_ap": 0.0077,
+   "shortage_precision": 0.0433,
+   "shortage_recall": 0.5,
+   "shortage_alert_share": 0.0887,
+   "shortage_threshold": 0.0334
+  },
+  {
+   "variant": "V4_lower_volume",
+   "description": "Baseline arrivals 150/day instead of 185/day",
+   "demand_test_wape": 0.0404,
+   "naive_persistence_wape": 0.0492,
+   "demand_direction_violation": 0.0,
+   "shortage_positive_test_rows": 36,
+   "shortage_observed_rate": 0.0126,
+   "shortage_roc_auc": 0.6898,
+   "shortage_avg_precision": 0.1087,
+   "constant_baseline_ap": 0.0126,
+   "shortage_precision": 0.0127,
+   "shortage_recall": 1.0,
+   "shortage_alert_share": 0.993,
+   "shortage_threshold": 0.003
+  }
+ ]
+}

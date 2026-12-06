@@ -9,7 +9,7 @@ pip install -r validation/requirements-validation.txt     # adds openpyxl, pytho
 python code/generate_and_validate.py                      # regenerate data (seed 20261009); git should show no changes
 python code/train_predictive_models.py                    # retrain; metrics must match models/model_metadata.json
 
-python validation/tests/run_validation_tests.py           # about 3-5 min; 136 automated checks against the running app logic
+python validation/tests/run_validation_tests.py           # about 1 min; 139 automated checks against the running app logic
 python validation/tests/baseline_comparison.py            # naive and stock-rule baselines (TEST-27, TEST-28)
 python validation/tests/run_sensitivity.py "$(which python)"   # 5 generator variants, about 7 min in parallel batches (TEST-29, TEST-30)
 # optional screenshots: start the app (streamlit run app.py --server.port 8599) then
