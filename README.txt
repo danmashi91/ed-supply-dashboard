@@ -1,3 +1,6 @@
+NOTE: This is the original Week 10 README, kept for traceability.
+The current documentation, including the final MRP deliverables, is README.md.
+
 ED SUPPLY DECISION SUPPORT — WEEK 10
 ====================================
 
