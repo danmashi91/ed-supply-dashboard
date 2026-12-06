@@ -1,4 +1,11 @@
-## Weeks 12-13 validation deliverables (current submission)
+## Final MRP deliverables (Week 15, current submission)
+
+- **Final report:** [final_report/AA5960_Final_MRP_Report.docx](final_report/AA5960_Final_MRP_Report.docx)
+- **Report figures and added results:** `python final_report/make_report_figures.py` recomputes the report's episode-level, baseline, calibration and robustness figures from committed outputs and redraws Figures 1-6 (`final_report/figures/`, numbers in `final_report/report_numbers.json`)
+- **Live application:** https://ed-supply-dashboard.streamlit.app/
+- **Reproduce everything:** see "Reproduce and run" below and [validation/README.md](validation/README.md); the automated app checks (139, 0 failures) were rerun on the final commit on December 6, 2026
+
+## Weeks 12-13 validation deliverables
 
 - **Live application:** https://ed-supply-dashboard.streamlit.app/
 - **Completed validation matrix:** [validation/ED_Supply_Validation_Matrix_Completed.xlsx](validation/ED_Supply_Validation_Matrix_Completed.xlsx)
@@ -116,7 +123,7 @@ All observations and outcomes are synthetic, cover only eight supplies, and repr
 
 - `docs/week10_progress_report.md` — accomplishments, KPI/model rationale, validation, and limitations.
 - `docs/group_contributions.md` — member-contribution summary for both teammates to confirm.
-- `docs/video_demonstration_script.md` — timed seven-minute presentation plan.
+- `Presentation_Videos.md` — links to the recorded Week 10 and Week 12 presentations (the Week 10 script file was removed after recording).
 - `docs/week10_predictive_specification.md` — detailed requirements and rubric traceability.
 
 ## Predictive validation deliverables
