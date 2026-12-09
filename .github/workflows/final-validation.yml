@@ -1,0 +1,27 @@
+name: Final validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [monica-final-review]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt -r validation/requirements-validation.txt
+      - run: python code/generate_and_validate.py
+      - run: python code/train_predictive_models.py
+      - run: python validation/tests/run_validation_tests.py
+      - run: python validation/tests/baseline_comparison.py
+      - run: python validation/tests/run_sensitivity.py "$(which python)"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-evidence
+          path: evidence/outputs/
