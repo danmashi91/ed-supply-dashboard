@@ -87,3 +87,8 @@ Added after review of the first validation package: decision-support requirement
 - Tested the final deployed application and repository access.
 - Prepared the seven-minute demonstration plan.
 - Will record and edit the demonstration video and submit the final repository link.
+
+
+### December 8, 2026 — Monica final review
+
+Monica initiated the final report review and requested improvements to her personal reflection, interpretation of shortage alerts, confusion-matrix reporting, and Windows reproduction instructions. With AI assistance, a separate `monica-final-review` branch was used to add an automated GitHub Actions validation workflow and document its successful execution. The rerun reproduced 139 automated checks with zero failures, demand WAPE 3.79%, shortage ROC-AUC 0.9193 and average precision 0.2518. See [rerun evidence](../evidence/final_validation_rerun.md). The workflow and evidence text were prepared by AI at Monica's direction, not manually executed by Monica. The revised Word report awaits upload and student review; Round 2 human testing remains pending. Existing teammate contributions remain unchanged.
